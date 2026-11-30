@@ -1,0 +1,331 @@
+/* Базовые стили */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: whitesmoke;
+    font-family: 'Times New Roman', Times, serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* "Шапка" */
+.header {
+    background-color: midnightblue;
+    padding: 16px 24px;
+    font-family: sans-serif;
+    font-size: 18px;
+    color: whitesmoke;
+}
+
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header-info span {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Основной контент */
+.content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    margin: 24px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+    max-width: 1200px;
+}
+
+.canvas-section, .form-section, .table-section {
+    background-color: white;
+    border-radius: 12px;
+}
+
+.canvas-section {
+    flex: 0 0 600px;
+    max-height: 600px;
+    max-width: 600px;
+    align-self: flex-start;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.canvas-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 600px;
+    width: 600px;
+}
+
+.graph-canvas {
+    display: block;
+    width: 600px;
+    height: 600px;
+    cursor: pointer;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+.form-section {
+    flex: 0 0 380px;
+    padding: 24px;
+}
+
+/* Элементы ввода */
+.form-group {
+    margin-top: 0px;
+    margin-bottom: 16px;
+}
+
+.group-title {
+    display: block;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.x-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.x-button {
+    min-width: 40px;
+    padding: 8px 12px;
+    border: 1px solid midnightblue;
+    border-radius: 6px;
+    background-color: whitesmoke;
+    font: inherit;
+    cursor: pointer;
+}
+
+.x-button:hover {
+    background-color: lightsteelblue;
+}
+
+.x-button[aria-pressed="true"] {
+    background-color: midnightblue;
+    color: whitesmoke;
+}
+
+.y-input, .r-input {
+    width: 35%;
+    border: 1.5px solid;
+    border-radius: 6px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+/* Ошибки валидации */
+.error-msg {
+    display: block;
+    color: darkred;
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: pre-line;
+}
+
+/* Кнопки */
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+#submit-btn {
+    background-color:midnightblue;
+    color: whitesmoke;
+}
+
+/* Таблица */
+.table-section {
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 16px;
+    margin: 0 auto 40px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+}
+
+.table-container {
+    padding: 12px;
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.history-table th, .history-table td {
+    padding: 6px 8px;
+    text-align: center;
+}
+
+.history-table th {
+    background-color: whitesmoke;
+    color: black;
+    font-weight: 700;
+}
+
+.history-body tr:hover {
+    background-color: lightsteelblue;
+}
+
+.y-input:focus, .r-input:focus {
+    border-color: midnightblue;
+}
+
+#submit-btn:hover {
+    color: lightgray;
+}
+
+#submit-btn:active {
+    transform: translateY(1px);
+}
+
+.history-body tr[data-hit="true"] td:nth-child(4) {
+    color: green;
+}
+
+.history-body tr[data-hit="false"] td:nth-child(4) {
+    color: red;
+}
+
+.navigation {
+    max-width: 1200px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.navigation a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: midnightblue;
+    color: whitesmoke;
+    font-family: sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navigation a:hover {
+    color: lightgray;
+}
+
+.statistics-card {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 24px;
+    background-color: white;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.statistics-item {
+    padding: 18px;
+    background-color: whitesmoke;
+    border-radius: 8px;
+}
+
+.statistics-item dt {
+    font-weight: 700;
+}
+
+.statistics-item dd {
+    margin: 8px 0 0;
+    font-size: 24px;
+}
+
+.danger-button {
+    padding: 12px 16px;
+    border: 1px solid darkred;
+    border-radius: 6px;
+    background-color: darkred;
+    color: whitesmoke;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.danger-button:hover {
+    background-color: red;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-content {
+    width: min(420px, 100%);
+    padding: 24px;
+    box-sizing: border-box;
+
+    background-color: white;
+    border-radius: 12px;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+}
+
+.modal-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-buttons form {
+    margin: 0;
+}
+
+.modal-buttons button {
+    min-width: 100px;
+}
+
+.hidden {
+    display: none;
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Лабораторная работа 4</title>
+        <link rel="stylesheet" th:href="@{/resources/style.css}" />
+    </head>
+    <body>
+        <header class="header">
+            <div class="header-info">
+                <span>Шулай Роман Юрьевич</span>
+                <span>Группа: P3215</span>
+                <span>Вариант: ???</span>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <a th:href="@{/statistics}">Общая статистика</a>
+        </nav>
+
+        <main class="content">
+            <section class="canvas-section">
+                <div class="canvas-container">
+                    <canvas
+                        class="graph-canvas"
+                        width="600"
+                        height="600"
+                    ></canvas>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <form
+                    class="point-form"
+                    th:action="@{/points}"
+                    th:object="${pointForm}"
+                    method="post"
+                >
+                    <div class="form-group">
+                        <label class="group-title"> Координата по X: </label>
+                        <input type="hidden" class="x-input" th:field="*{x}" />
+                        <div class="x-buttons">
+                            <button
+                                th:each="x : ${xValues}"
+                                type="button"
+                                class="x-button"
+                                th:attr="data-x=${x}"
+                                th:text="${x}"
+                            ></button>
+                        </div>
+                        <span class="error-msg" id="x-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="group-title">
+                            Координата по Y: (от -5 до 3)
+                        </label>
+                        <input type="text" class="y-input" th:field="*{y}" />
+                        <span class="error-msg" id="y-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="group-title">
+                            Радиус R: (от 1 до 4)
+                        </label>
+                        <input type="text" class="r-input" th:field="*{r}" />
+                        <span class="error-msg" id="r-error"></span>
+                    </div>
+
+                    <div class="buttons">
+                        <button type="submit" id="submit-btn">Проверить</button>
+                    </div>
+                    <span
+                        class="error-msg"
+                        id="server-error"
+                        th:text="${error}"
+                    ></span>
+                </form>
+            </section>
+        </main>
+        <section class="table-section">
+            <div class="table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>X</th>
+                            <th>Y</th>
+                            <th>R</th>
+                            <th>Результат</th>
+                            <th>Дата и время проверки</th>
+                            <th>Время выполнения, мс</th>
+                        </tr>
+                    </thead>
+                    <tbody class="history-body">
+                        <tr
+                            th:each="result : ${results}"
+                            th:attr="
+                                data-x=${result.point.x},
+                                data-y=${result.point.y},
+                                data-r=${result.point.r},
+                                data-hit=${result.hit}"
+                        >
+                            <td th:text="${result.point.x}"></td>
+                            <td th:text="${result.point.y}"></td>
+                            <td th:text="${result.point.r}"></td>
+                            <td
+                                th:text="${result.hit ? 'Попадание' : 'Промах'}"
+                            ></td>
+                            <td th:text="${result.formattedCheckedAt}"></td>
+                            <td th:text="${result.duration}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <script th:src="@{/resources/points.js}"></script>
+    </body>
+</html>

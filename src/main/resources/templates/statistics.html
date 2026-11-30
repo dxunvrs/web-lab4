@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Общая статистика</title>
+        <link rel="stylesheet" th:href="@{/resources/style.css}" />
+    </head>
+    <body>
+        <header class="header">Общая статистика загруженных точек</header>
+
+        <nav class="navigation">
+            <a th:href="@{/points}">Проверка точек</a>
+        </nav>
+
+        <main class="statistics-card">
+            <dl class="statistics-grid">
+                <div class="statistics-item">
+                    <dt>Всего точек</dt>
+                    <dd th:text="${statistics.total}"></dd>
+                </div>
+                <div class="statistics-item">
+                    <dt>Попаданий</dt>
+                    <dd th:text="${statistics.hits}"></dd>
+                </div>
+                <div class="statistics-item">
+                    <dt>Промахов</dt>
+                    <dd th:text="${statistics.misses}"></dd>
+                </div>
+                <div class="statistics-item">
+                    <dt>Последняя очистка состояния</dt>
+                    <dd th:text="${statistics.formattedLastClearedAt}"></dd>
+                </div>
+            </dl>
+
+            <button id="open-clear-modal" class="danger-button">
+                Очистить состояние
+            </button>
+        </main>
+
+        <div id="clear-modal" class="modal-backdrop hidden">
+            <div class="modal-content">
+                <h2 id="clear-modal-title">Очистить состояние?</h2>
+                <p>Все загруженные точки будут безвозвратно удалены</p>
+                <div class="modal-buttons">
+                    <form th:action="@{/statistics/clear}" method="post">
+                        <button type="submit" class="danger-button">
+                            Очистить
+                        </button>
+                        <button type="button" id="cancel-clear">Отмена</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script th:src="@{/resources/statistics.js}"></script>
+    </body>
+</html>
