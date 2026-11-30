@@ -19,9 +19,22 @@ body {
 }
 
 .header-info {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     gap: 16px;
+}
+
+.header-info span:first-child {
+    justify-self: start;
+}
+
+.header-info span:nth-child(2) {
+    justify-self: center;
+}
+
+.header-info span:last-child {
+    justify-self: end;
 }
 
 .header-info span {
@@ -167,8 +180,6 @@ body {
     padding: 0 16px;
     margin: 0 auto 40px 0;
     box-sizing: border-box;
-    display: flex;
-    flex-direction: row;
 }
 
 .table-container {
@@ -271,9 +282,9 @@ body {
 
 .danger-button {
     padding: 12px 16px;
-    border: 1px solid darkred;
+    border: 1px solid red;
     border-radius: 6px;
-    background-color: darkred;
+    background-color: red;
     color: whitesmoke;
     font-size: 15px;
     font-weight: 600;
@@ -281,7 +292,7 @@ body {
 }
 
 .danger-button:hover {
-    background-color: red;
+    background-color: darkred;
 }
 
 .modal-backdrop {
@@ -314,11 +325,14 @@ body {
 
 .modal-buttons {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    justify-content: center;
 }
 
 .modal-buttons form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
     margin: 0;
 }
 
@@ -328,4 +342,35 @@ body {
 
 .hidden {
     display: none;
+}
+
+.clear-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.statistics-card,
+.modal-content,
+.navigation {
+    font-family: sans-serif;
+}
+
+.cancel-button {
+    padding: 12px 16px;
+    border: 1px solid midnightblue;
+    border-radius: 6px;
+    background-color: white;
+    color: midnightblue;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-button:hover {
+    background-color: lightsteelblue;
+}
+
+.cancel-button:active {
+    transform: translateY(1px);
 }

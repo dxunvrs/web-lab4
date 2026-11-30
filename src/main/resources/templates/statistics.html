@@ -32,9 +32,11 @@
                 </div>
             </dl>
 
-            <button id="open-clear-modal" class="danger-button">
-                Очистить состояние
-            </button>
+            <div class="clear-button-container">
+                <button id="open-clear-modal" class="danger-button">
+                    Очистить состояние
+                </button>
+            </div>
         </main>
 
         <div id="clear-modal" class="modal-backdrop hidden">
@@ -46,7 +48,13 @@
                         <button type="submit" class="danger-button">
                             Очистить
                         </button>
-                        <button type="button" id="cancel-clear">Отмена</button>
+                        <button
+                            type="button"
+                            class="cancel-button"
+                            id="cancel-clear"
+                        >
+                            Отмена
+                        </button>
                     </form>
                 </div>
             </div>
