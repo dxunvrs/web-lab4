@@ -51,8 +51,6 @@ public class PointController {
             redirectAttributes.addFlashAttribute("pointForm", pointForm);
         }
 
-        redirectAttributes.addFlashAttribute("pointForm", pointForm);
-
         return "redirect:/points";
     }
 
