@@ -1,5 +1,6 @@
 package lab.service;
 
+import jakarta.servlet.http.HttpSession;
 import lab.model.CheckResult;
 import lab.model.Point;
 import lab.model.PointForm;
@@ -22,13 +23,13 @@ public class PointService {
         this.resultStore = resultStore;
     }
 
-    public void check(PointForm form) {
+    public void check(PointForm form, HttpSession session) {
         long start = System.nanoTime();
         Point point = validator.validate(form.getX(), form.getY(), form.getR());
         boolean hit = checker.checkHit(point);
         double duration = (System.nanoTime() - start) / 1_000_000.0;
 
-        resultStore.addResult(new CheckResult(
+        resultStore.addResult(session, new CheckResult(
                 point,
                 hit,
                 LocalDateTime.now(),
@@ -36,10 +37,10 @@ public class PointService {
         ));
     }
 
-    public List<Boolean> recalculate(String r) {
+    public List<Boolean> recalculate(String r, HttpSession session) {
         BigDecimal validatedR = validator.validateR(r);
 
-        return resultStore.findAll()
+        return resultStore.findAll(session)
                 .stream()
                 .map(result -> checker.checkHit(new Point(result.getPoint().getX(), result.getPoint().getY(), validatedR)))
                 .toList();

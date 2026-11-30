@@ -1,5 +1,6 @@
 package lab.controller;
 
+import jakarta.servlet.http.HttpSession;
 import lab.storage.ResultStore;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,15 +16,15 @@ public class StatisticsController {
     }
 
     @GetMapping("/statistics")
-    public String showStatistics(Model model) {
-        model.addAttribute("statistics", resultStore.getStatistics());
+    public String showStatistics(Model model, HttpSession session) {
+        model.addAttribute("statistics", resultStore.getStatistics(session));
 
         return "statistics";
     }
 
     @PostMapping("/statistics/clear")
-    public String clear() {
-        resultStore.clear();
+    public String clear(HttpSession session) {
+        resultStore.clear(session);
 
         return "redirect:/statistics";
     }

@@ -34,7 +34,7 @@ public class PointController {
             model.addAttribute("pointForm", pointForm);
         }
 
-        model.addAttribute("results", resultStore.findAll());
+        model.addAttribute("results", resultStore.findAll(session));
         model.addAttribute("xValues", List.of(-3, -2, -1, 0, 1, 2, 3, 4, 5));
 
         return "points";
@@ -43,7 +43,7 @@ public class PointController {
     @PostMapping("/points")
     public String check(@ModelAttribute PointForm pointForm, HttpSession session, RedirectAttributes redirectAttributes) {
         try {
-            pointService.check(pointForm);
+            pointService.check(pointForm, session);
 
             session.setAttribute("lastR", pointForm.getR());
         } catch (IllegalArgumentException e) {
@@ -56,8 +56,8 @@ public class PointController {
 
     @PostMapping("/points/recalculate")
     @ResponseBody
-    public List<Boolean> recalculate(@RequestParam("r") String r) {
-        return pointService.recalculate(r);
+    public List<Boolean> recalculate(@RequestParam("r") String r, HttpSession session) {
+        return pointService.recalculate(r, session);
     }
 }
 
