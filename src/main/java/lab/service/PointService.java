@@ -6,7 +6,9 @@ import lab.model.PointForm;
 import lab.storage.ResultStore;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class PointService {
@@ -32,5 +34,14 @@ public class PointService {
                 LocalDateTime.now(),
                 duration
         ));
+    }
+
+    public List<Boolean> recalculate(String r) {
+        BigDecimal validatedR = validator.validateR(r);
+
+        return resultStore.findAll()
+                .stream()
+                .map(result -> checker.checkHit(new Point(result.getPoint().getX(), result.getPoint().getY(), validatedR)))
+                .toList();
     }
 }
