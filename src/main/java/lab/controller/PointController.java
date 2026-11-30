@@ -1,5 +1,6 @@
 package lab.controller;
 
+import jakarta.servlet.http.HttpSession;
 import lab.model.PointForm;
 import lab.service.PointService;
 import lab.storage.ResultStore;
@@ -21,9 +22,16 @@ public class PointController {
     }
 
     @GetMapping({"/", "/points"})
-    public String showPoints(Model model) {
+    public String showPoints(Model model, HttpSession session) {
         if (!model.containsAttribute("pointForm")) {
-            model.addAttribute("pointForm", new PointForm());
+            PointForm pointForm = new PointForm();
+
+            Object lastR = session.getAttribute("lastR");
+
+            if (lastR instanceof String r) {
+                pointForm.setR(r);
+            }
+            model.addAttribute("pointForm", pointForm);
         }
 
         model.addAttribute("results", resultStore.findAll());
@@ -33,9 +41,11 @@ public class PointController {
     }
 
     @PostMapping("/points")
-    public String check(@ModelAttribute PointForm pointForm, RedirectAttributes redirectAttributes) {
+    public String check(@ModelAttribute PointForm pointForm, HttpSession session, RedirectAttributes redirectAttributes) {
         try {
             pointService.check(pointForm);
+
+            session.setAttribute("lastR", pointForm.getR());
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
             redirectAttributes.addFlashAttribute("pointForm", pointForm);
