@@ -1,9 +1,11 @@
 package lab.service;
 
 import lab.model.Point;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
+@Component
 public class Validator {
     private static final BigDecimal MIN_X = new BigDecimal("-3");
     private static final BigDecimal MAX_X = new BigDecimal("5");

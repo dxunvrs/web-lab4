@@ -1,9 +1,11 @@
 package lab.service;
 
 import lab.model.Point;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
+@Component
 public class Checker {
     private static final BigDecimal HALF = new BigDecimal("0.5");
 
