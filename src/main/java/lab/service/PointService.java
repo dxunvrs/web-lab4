@@ -1,0 +1,36 @@
+package lab.service;
+
+import lab.model.CheckResult;
+import lab.model.Point;
+import lab.model.PointForm;
+import lab.storage.ResultStore;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+
+@Service
+public class PointService {
+    private final Validator validator;
+    private final Checker checker;
+    private final ResultStore resultStore;
+
+    public PointService(Validator validator, Checker checker, ResultStore resultStore) {
+        this.validator = validator;
+        this.checker = checker;
+        this.resultStore = resultStore;
+    }
+
+    public void check(PointForm form) {
+        long start = System.nanoTime();
+        Point point = validator.validate(form.getX(), form.getY(), form.getR());
+        boolean hit = checker.checkHit(point);
+        double duration = (System.nanoTime() - start) / 1_000_000.0;
+
+        resultStore.addResult(new CheckResult(
+                point,
+                hit,
+                LocalDateTime.now(),
+                duration
+        ));
+    }
+}
