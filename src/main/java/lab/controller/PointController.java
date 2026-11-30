@@ -41,12 +41,14 @@ public class PointController {
             redirectAttributes.addFlashAttribute("pointForm", pointForm);
         }
 
+        redirectAttributes.addFlashAttribute("pointForm", pointForm);
+
         return "redirect:/points";
     }
 
     @PostMapping("/points/recalculate")
     @ResponseBody
-    public List<Boolean> recalculate(@RequestParam String r) {
+    public List<Boolean> recalculate(@RequestParam("r") String r) {
         return pointService.recalculate(r);
     }
 }
