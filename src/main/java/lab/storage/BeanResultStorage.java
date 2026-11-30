@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-public class TempResultStore implements ResultStore {
+public class BeanResultStorage implements ResultStore {
     private final List<CheckResult> results = new ArrayList<>();
     private LocalDateTime lastClearedAt = LocalDateTime.now();
 
