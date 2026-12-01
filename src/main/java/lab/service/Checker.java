@@ -13,22 +13,29 @@ public class Checker {
         BigDecimal x = point.getX();
         BigDecimal y = point.getY();
         BigDecimal r = point.getR();
+
         BigDecimal zero = BigDecimal.ZERO;
         BigDecimal halfR = r.multiply(HALF);
-        BigDecimal halfX = x.multiply(HALF);
+
         BigDecimal squareX = x.pow(2);
         BigDecimal squareY = y.pow(2);
         BigDecimal squareR = r.pow(2);
 
+        // Первая четверть: прямоугольник.
         if (x.compareTo(zero) >= 0 && y.compareTo(zero) >= 0) {
+            return x.compareTo(halfR) <= 0 && y.compareTo(r) <= 0;
+        }
+
+        // Третья четверть: четверть круга.
+        if (x.compareTo(zero) <= 0 && y.compareTo(zero) <= 0) {
             return squareX.add(squareY).compareTo(squareR) <= 0;
         }
-        if (x.compareTo(zero) <= 0 && y.compareTo(zero) <= 0) {
-            return x.compareTo(halfR.negate()) >= 0 && y.compareTo(r.negate()) >= 0;
-        }
+
+        // Четвёртая четверть: треугольник.
         if (x.compareTo(zero) >= 0 && y.compareTo(zero) <= 0) {
-            return x.compareTo(r) <= 0 && y.compareTo(halfX.subtract(halfR)) >= 0;
+            return x.compareTo(r) <= 0 && y.compareTo(x.multiply(HALF).subtract(halfR)) >= 0;
         }
+
         return false;
     }
 }

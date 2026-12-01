@@ -4,61 +4,75 @@ import lab.model.Point;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Set;
 
 @Component
 public class Validator {
-    private static final BigDecimal MIN_X = new BigDecimal("-3");
-    private static final BigDecimal MAX_X = new BigDecimal("5");
-    private static final BigDecimal MIN_Y = new BigDecimal("-5");
-    private static final BigDecimal MAX_Y = new BigDecimal("3");
-    private static final BigDecimal MIN_R = new BigDecimal("1");
-    private static final BigDecimal MAX_R = new BigDecimal("4");
+    private static final BigDecimal MIN_X =
+            new BigDecimal("-5");
 
-    public Point validate(String xString, String yString, String rString) {
-        if (xString == null || yString == null || rString == null) {
-            throw new IllegalArgumentException("Должны быть переданы все параметры");
+    private static final BigDecimal MAX_X =
+            new BigDecimal("5");
+
+    private static final BigDecimal MIN_Y =
+            new BigDecimal("-3");
+
+    private static final BigDecimal MAX_Y =
+            new BigDecimal("5");
+
+    private static final Set<BigDecimal> ALLOWED_R =
+            Set.of(
+                    BigDecimal.ONE,
+                    new BigDecimal("1.5"),
+                    new BigDecimal("2"),
+                    new BigDecimal("2.5"),
+                    new BigDecimal("3")
+            );
+
+    public List<Point> validate(String xString, String yString, List<String> rStrings) {
+        if (xString == null || yString == null || rStrings == null || rStrings.isEmpty()) {
+            throw new IllegalArgumentException("Должны быть переданы X, Y и хотя бы один R");
         }
 
-        BigDecimal x;
-        BigDecimal y;
-        BigDecimal r;
-
-        try {
-            x = new BigDecimal(xString.replace(',', '.').trim());
-            y = new BigDecimal(yString.replace(',', '.').trim());
-            r = validateR(rString);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Переданы некорректные параметры", e);
-        }
+        BigDecimal x = parse(xString, "X");
+        BigDecimal y = parse(yString, "Y");
 
         if (x.compareTo(MIN_X) < 0 || x.compareTo(MAX_X) > 0) {
-            throw new IllegalArgumentException("Число X должно принадлежать диапазону от -3 до 5 включительно");
+            throw new IllegalArgumentException("X должен принадлежать диапазону [-5; 5]");
         }
 
         if (y.compareTo(MIN_Y) <= 0 || y.compareTo(MAX_Y) >= 0) {
-            throw new IllegalArgumentException("Число Y должно строго принадлежать интервалу от -5 до 3");
+            throw new IllegalArgumentException("Y должен принадлежать интервалу (-3; 5)");
         }
 
-        return new Point(x, y, r);
+        return rStrings.stream()
+                .map(this::validateR)
+                .distinct()
+                .map(r -> new Point(x, y, r))
+                .toList();
     }
 
-    public BigDecimal validateR(String rString) {
-        if (rString == null) {
-            throw new IllegalArgumentException("Должен быть передан радиус");
-        }
+    public BigDecimal validateR(String raw) {
+        BigDecimal r = parse(raw, "R");
 
-        BigDecimal r;
+        boolean validR = ALLOWED_R.stream().anyMatch(value -> value.compareTo(r) == 0);
 
-        try {
-            r = new BigDecimal(rString.replace(',', '.').trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Передан некорректный радиус", e);
-        }
-
-        if (r.compareTo(MIN_R) <= 0 || r.compareTo(MAX_R) >= 0) {
-            throw new IllegalArgumentException("Число R должно строго принадлежать интервалу от 1 до 4");
+        if (!validR) {
+            throw new IllegalArgumentException("Допустимые значения R: 1, 1.5, 2, 2.5, 3");
         }
 
         return r;
+    }
+
+    private BigDecimal parse(
+            String raw,
+            String name
+    ) {
+        if (raw == null || raw.length() > 64 || !raw.trim().matches("[+-]?(?:\\d+(?:[.,]\\d*)?|[.,]\\d+)")) {
+            throw new IllegalArgumentException(name + " должен быть действительным числом");
+        }
+
+        return new BigDecimal(raw.trim().replace(',', '.'));
     }
 }

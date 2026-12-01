@@ -1,9 +1,12 @@
 package lab.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PointForm {
     private String x;
     private String y;
-    private String r;
+    private List<String> r = new ArrayList<>();
 
     public PointForm() {
     }
@@ -24,11 +27,12 @@ public class PointForm {
         this.y = y;
     }
 
-    public String getR() {
+    public List<String> getR() {
         return r;
     }
 
-    public void setR(String r) {
+    public void setR(List<String> r) {
         this.r = r;
     }
+
 }

@@ -28,24 +28,25 @@ public class PointController {
 
             Object lastR = session.getAttribute("lastR");
 
-            if (lastR instanceof String r) {
-                pointForm.setR(r);
+            if (lastR instanceof List<?> values) {
+                pointForm.setR(values.stream().map(String::valueOf).toList());
             }
             model.addAttribute("pointForm", pointForm);
         }
 
         model.addAttribute("results", resultStore.findAll());
-        model.addAttribute("xValues", List.of(-3, -2, -1, 0, 1, 2, 3, 4, 5));
+        model.addAttribute("xValues", List.of("-2", "-1.5", "-1", "-0.5", "0", "0.5", "1", "1.5", "2"));
+        model.addAttribute("rValues", List.of("1", "1.5", "2", "2.5", "3"));
 
         return "points";
     }
 
-    @PostMapping("/points")
+    @GetMapping("/points/check")
     public String check(@ModelAttribute PointForm pointForm, HttpSession session, RedirectAttributes redirectAttributes) {
         try {
             pointService.check(pointForm);
 
-            session.setAttribute("lastR", pointForm.getR());
+            session.setAttribute("lastR", List.copyOf(pointForm.getR()));
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
             redirectAttributes.addFlashAttribute("pointForm", pointForm);
@@ -60,4 +61,3 @@ public class PointController {
         return pointService.recalculate(r);
     }
 }
-

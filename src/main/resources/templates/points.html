@@ -10,7 +10,7 @@
             <div class="header-info">
                 <span>Шулай Роман Юрьевич</span>
                 <span>Группа: P3215</span>
-                <span>Вариант: ???</span>
+                <span>Вариант: 12864</span>
             </div>
         </header>
 
@@ -32,39 +32,58 @@
             <section class="form-section">
                 <form
                     class="point-form"
-                    th:action="@{/points}"
+                    th:action="@{/points/check}"
+                    th:attr="data-recalculate-url=@{/points/recalculate}"
                     th:object="${pointForm}"
-                    method="post"
+                    method="get"
                 >
+                    <input type="hidden" class="graph-x-input" disabled />
                     <div class="form-group">
-                        <label class="group-title"> Координата по X: </label>
-                        <input type="hidden" class="x-input" th:field="*{x}" />
-                        <div class="x-buttons">
-                            <button
+                        <span class="group-title">Координата X:</span>
+
+                        <div class="x-radio-container">
+                            <label
+                                class="x-radio-option"
                                 th:each="x : ${xValues}"
-                                type="button"
-                                class="x-button"
-                                th:attr="data-x=${x}"
-                                th:text="${x}"
-                            ></button>
+                            >
+                                <input
+                                    type="radio"
+                                    th:field="*{x}"
+                                    th:value="${x}"
+                                />
+                                <span th:text="${x}"></span>
+                            </label>
                         </div>
                         <span class="error-msg" id="x-error"></span>
                     </div>
 
                     <div class="form-group">
-                        <label class="group-title">
-                            Координата по Y: (от -5 до 3)
+                        <label class="group-title" for="y">
+                            Координата по Y: (от -3 до 5)
                         </label>
                         <input type="text" class="y-input" th:field="*{y}" />
                         <span class="error-msg" id="y-error"></span>
                     </div>
 
                     <div class="form-group">
-                        <label class="group-title">
-                            Радиус R: (от 1 до 4)
-                        </label>
-                        <input type="text" class="r-input" th:field="*{r}" />
-                        <span class="error-msg" id="r-error"></span>
+                        <span class="group-title">Радиус R:</span>
+
+                        <div class="r-checkbox-container">
+                            <label
+                                class="r-checkbox-option"
+                                th:each="radius : ${rValues}"
+                            >
+                                <input
+                                    type="checkbox"
+                                    th:field="*{r}"
+                                    th:value="${radius}"
+                                />
+
+                                <span th:text="${radius}"></span>
+                            </label>
+                        </div>
+
+                        <span class="error-msg" id="r-error"> </span>
                     </div>
 
                     <div class="buttons">
